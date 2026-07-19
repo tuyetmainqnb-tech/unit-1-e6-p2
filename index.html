@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1. My New School — Ms Tuyet Mai FTU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   Palette: deep navy blue + sophisticated slate grey, school-themed
+   floating shapes (clouds / stars / books / pencils / apples)
+   ============================================================ */
+:root{
+  --navy-900:#22304a;
+  --navy-800:#2c4266;
+  --blue-700:#1f6fd6;
+  --blue-500:#4fa9ff;
+  --blue-300:#a9d4ff;
+  --sky-100:#eaf5ff;
+  --slate-700:#454b5e;
+  --slate-400:#8892a6;
+  --silver-200:#e9edf5;
+  --white:#ffffff;
+  --correct:#00D26A;
+  --wrong:#FF4757;
+  --gold:#FFC93C;
+  --radius-lg:24px;
+  --radius-btn:18px;
+  --shadow-card: 0 20px 50px rgba(40,70,120,0.18);
+  --font-display:'Quicksand', sans-serif;
+  --font-body:'Nunito', sans-serif;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--font-body);
+  color:var(--slate-700);
+  min-height:100vh;
+  overflow-x:hidden;
+  background:linear-gradient(120deg,#dcecff,#b8d9ff,#8fb8e8,#c6ccdc);
+  background-size:300% 300%;
+  animation:gradientShift 18s ease infinite;
+  position:relative;
+}
+@keyframes gradientShift{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+@media (prefers-reduced-motion:reduce){
+  body{animation:none;}
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important;}
+}
+
+/* ---------- floating SVG pattern layer ---------- */
+#floatLayer{
+  position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+}
+.float-shape{
+  position:absolute;
+  opacity:0.16;
+  animation:drift linear infinite;
+}
+@keyframes drift{
+  0%{ transform:translateY(110vh) rotate(0deg); }
+  100%{ transform:translateY(-15vh) rotate(360deg); }
+}
+
+/* ---------- layout scaffolding ---------- */
+.page{
+  position:relative; z-index:1;
+  min-height:100vh;
+  display:flex; flex-direction:column; align-items:center;
+  padding:32px 16px 80px;
+}
+.brandbar{
+  width:100%; max-width:900px;
+  text-align:center;
+  color:var(--navy-900);
+  margin-bottom:22px;
+}
+.brandbar .eyebrow{
+  font-family:var(--font-display); font-weight:800; letter-spacing:2px;
+  text-transform:uppercase; font-size:13px; color:var(--blue-700);
+  background:rgba(255,255,255,0.6); padding:3px 12px; border-radius:20px; display:inline-block;
+}
+.brandbar h1{
+  font-family:var(--font-display); font-weight:800; font-size:clamp(24px,4vw,36px);
+  margin:8px 0 2px; text-shadow:0 2px 12px rgba(255,255,255,0.6);
+}
+.brandbar .teacher{
+  font-size:14px; color:var(--slate-700); opacity:0.9; font-weight:700;
+}
+
+.card{
+  background:var(--white);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-card);
+  padding:36px 30px;
+  width:100%; max-width:560px;
+  position:relative;
+}
+
+/* ---------- buttons ---------- */
+.btn{
+  font-family:var(--font-display); font-weight:700; font-size:16px;
+  border:none; border-radius:var(--radius-btn);
+  padding:14px 28px; cursor:pointer;
+  color:var(--white);
+  background:linear-gradient(180deg,var(--blue-500),var(--blue-700));
+  box-shadow:0 6px 0 #1f345e, 0 10px 18px rgba(31,52,94,0.35);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover{ transform:translateY(-2px) scale(1.03); }
+.btn:active{
+  transform:translateY(3px) scale(0.98);
+  box-shadow:0 2px 0 #1f345e, 0 4px 8px rgba(31,52,94,0.3);
+}
+.btn.secondary{
+  background:linear-gradient(180deg,#eef1f9,var(--silver-200));
+  color:var(--slate-700);
+  box-shadow:0 6px 0 #c3c8d8, 0 10px 18px rgba(60,66,90,0.15);
+}
+.btn.secondary:active{ box-shadow:0 2px 0 #c3c8d8; }
+.btn.gold{
+  background:linear-gradient(180deg,#ffdd6e,var(--gold));
+  color:#5a3d00;
+  box-shadow:0 6px 0 #cf9c12, 0 10px 18px rgba(207,156,18,0.35);
+}
+.btn:disabled{ opacity:0.5; cursor:not-allowed; transform:none; }
+
+/* ---------- login screen ---------- */
+#loginScreen .card{ text-align:center; }
+#loginScreen .logo-badge{
+  width:74px; height:74px; margin:0 auto 14px;
+  border-radius:50%;
+  background:linear-gradient(180deg,var(--blue-300),var(--blue-500));
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 8px 0 #274a80;
+}
+#loginScreen h2{ font-family:var(--font-display); font-size:22px; margin:6px 0 4px; }
+#loginScreen p.sub{ font-size:14px; color:var(--slate-400); margin-bottom:22px; }
+.field{ text-align:left; margin-bottom:16px; }
+.field label{ font-weight:700; font-size:13px; color:var(--slate-700); display:block; margin-bottom:6px; }
+.field input{
+  width:100%; padding:13px 16px; border-radius:14px;
+  border:2px solid var(--silver-200); font-family:var(--font-body);
+  font-size:15px; font-weight:600; outline:none; transition:border-color .15s;
+}
+.field input:focus{ border-color:var(--blue-500); }
+#loginError{ color:var(--wrong); font-weight:700; font-size:13px; min-height:18px; margin-bottom:6px; }
+.shake{ animation:shakeAnim .4s; }
+@keyframes shakeAnim{
+  10%,90%{ transform:translateX(-2px); }
+  20%,80%{ transform:translateX(4px); }
+  30%,50%,70%{ transform:translateX(-8px); }
+  40%,60%{ transform:translateX(8px); }
+}
+
+/* ---------- progress path (signature element) ---------- */
+#pathBar{
+  width:100%; max-width:900px;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  margin-bottom:26px; flex-wrap:wrap;
+}
+.path-node{
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  color:var(--navy-900); font-family:var(--font-display); font-weight:700; font-size:11px;
+}
+.path-dot{
+  width:40px; height:40px; border-radius:50%;
+  background:rgba(255,255,255,0.7);
+  border:3px solid rgba(255,255,255,0.9);
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; color:var(--blue-700);
+  box-shadow:0 4px 10px rgba(40,70,120,0.15);
+  transition:all .25s;
+}
+.path-node.active .path-dot{ background:var(--gold); border-color:#fff; color:#5a3d00; transform:scale(1.15); }
+.path-node.done .path-dot{ background:var(--correct); border-color:#fff; color:#fff; }
+.path-line{ width:26px; height:3px; background:rgba(255,255,255,0.6); margin-top:-16px; }
+
+/* ---------- quiz section container ---------- */
+.section-card{
+  width:100%; max-width:760px;
+  background:var(--white);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-card);
+  padding:30px 26px;
+  margin-bottom:26px;
+  display:none;
+}
+.section-card.visible{ display:block; }
+.section-head{ margin-bottom:18px; border-bottom:3px solid var(--silver-200); padding-bottom:14px; }
+.section-head .tag{
+  display:inline-block; font-family:var(--font-display); font-weight:800; font-size:12px;
+  letter-spacing:1px; text-transform:uppercase; color:var(--blue-700);
+  background:#e8f0ff; padding:4px 12px; border-radius:20px; margin-bottom:8px;
+}
+.section-head h2{ font-family:var(--font-display); font-size:20px; margin:0; color:var(--navy-900); }
+.section-head p{ font-size:14px; color:var(--slate-400); margin:4px 0 0; }
+
+.q-block{
+  border-radius:16px; background:#f7f9fd; padding:18px 18px 14px;
+  margin-bottom:16px; border:2px solid #eef1f8; transition:border-color .2s;
+}
+.q-num{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:26px; height:26px; border-radius:50%; background:var(--blue-500);
+  color:#fff; font-weight:800; font-size:13px; margin-right:8px; flex-shrink:0;
+}
+.q-text{ font-weight:700; font-size:15.5px; color:var(--navy-900); display:flex; align-items:flex-start; gap:2px; }
+
+/* free-text (essay) styling */
+.essay-inputs{ margin-top:12px; display:flex; flex-direction:column; gap:10px; }
+.essay-row label{ font-size:12.5px; font-weight:800; color:var(--blue-700); display:block; margin-bottom:4px; text-transform:uppercase; letter-spacing:.5px;}
+.essay-row input{
+  width:100%; padding:11px 14px; border-radius:12px; border:2px solid var(--silver-200);
+  font-family:var(--font-body); font-size:14.5px; font-weight:600; outline:none;
+}
+.essay-row input:focus{ border-color:var(--blue-500); }
+.essay-check-btn{ margin-top:10px; }
+
+/* choice pill buttons (section III) */
+.choice-pair{ display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+.pill{
+  flex:1; min-width:150px; padding:12px 14px; border-radius:14px;
+  border:2px solid var(--silver-200); background:#fff; font-weight:700; font-size:14px;
+  cursor:pointer; text-align:center; transition:all .15s;
+}
+.pill:hover{ border-color:var(--blue-300); transform:translateY(-1px); }
+.pill.correct-pick{ background:rgba(0,210,106,0.12); border-color:var(--correct); color:#0a8a4c; }
+.pill.wrong-pick{ background:rgba(255,71,87,0.12); border-color:var(--wrong); color:#c1263a; }
+.pill.reveal-correct{ border-color:var(--correct); box-shadow:0 0 0 2px rgba(0,210,106,0.25) inset;}
+.pill:disabled{ cursor:default; }
+
+/* MCQ (section IV & V) */
+.mcq-list{ display:flex; flex-direction:column; gap:9px; margin-top:12px; }
+.mcq-opt{
+  display:flex; align-items:center; gap:10px;
+  padding:11px 14px; border-radius:14px; border:2px solid var(--silver-200);
+  background:#fff; font-weight:700; font-size:14.5px; cursor:pointer; transition:all .15s;
+}
+.mcq-opt:hover{ border-color:var(--blue-300); transform:translateX(2px); }
+.mcq-opt .letter{
+  width:24px; height:24px; border-radius:50%; background:var(--silver-200); color:var(--slate-700);
+  display:flex; align-items:center; justify-content:center; font-size:12.5px; flex-shrink:0;
+}
+.mcq-opt.correct-pick{ background:rgba(0,210,106,0.12); border-color:var(--correct); color:#0a8a4c; }
+.mcq-opt.correct-pick .letter{ background:var(--correct); color:#fff; }
+.mcq-opt.wrong-pick{ background:rgba(255,71,87,0.12); border-color:var(--wrong); color:#c1263a; }
+.mcq-opt.wrong-pick .letter{ background:var(--wrong); color:#fff; }
+.mcq-opt.reveal-correct{ border-color:var(--correct); box-shadow:0 0 0 2px rgba(0,210,106,0.25) inset; }
+.mcq-opt:disabled, .mcq-opt.locked{ cursor:default; }
+
+/* underline util for sentence-with-error items */
+.sentence-display{ font-size:15.5px; font-weight:700; color:var(--navy-900); line-height:1.7; margin-bottom:4px; }
+.sentence-display u{ text-decoration:none; border-bottom:2px dashed var(--blue-300); padding-bottom:1px; }
+.opt-letter-badge{ font-size:11px; color:var(--slate-400); vertical-align:super; margin:0 2px; font-weight:800; }
+
+/* feedback + explanation */
+.feedback{
+  margin-top:10px; font-weight:800; font-size:13.5px; display:none; align-items:center; gap:6px;
+}
+.feedback.show{ display:flex; }
+.feedback.ok{ color:#0a8a4c; }
+.feedback.bad{ color:#c1263a; }
+.explanation{
+  margin-top:8px; background:#fff9e8; border-left:4px solid var(--gold);
+  border-radius:10px; padding:10px 14px; font-size:13.5px; color:#5a4a10;
+  line-height:1.55; display:none;
+}
+.explanation.show{ display:block; }
+.explanation b{ color:#3a2e00; }
+
+.q-block.answered-correct{ border-color:var(--correct); }
+.q-block.answered-wrong{ border-color:var(--wrong); }
+
+/* nav buttons within a section */
+.section-nav{ display:flex; justify-content:space-between; margin-top:22px; gap:10px; }
+
+/* submit bar */
+#submitBar{ width:100%; max-width:760px; display:flex; justify-content:center; margin-top:4px; }
+
+/* ---------- modal ---------- */
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(16,27,50,0.6);
+  display:none; align-items:center; justify-content:center; z-index:50; padding:16px;
+}
+.modal-overlay.show{ display:flex; }
+.modal-box{
+  background:var(--white); border-radius:24px; padding:34px 30px; max-width:420px; width:100%;
+  text-align:center; box-shadow:0 30px 60px rgba(0,0,0,0.4);
+  animation:popIn .35s ease;
+}
+@keyframes popIn{ 0%{ transform:scale(0.7); opacity:0; } 100%{ transform:scale(1); opacity:1; } }
+.modal-box .score-num{ font-family:var(--font-display); font-weight:800; font-size:48px; color:var(--blue-700); }
+.modal-box .score-label{ font-size:13px; color:var(--slate-400); font-weight:700; text-transform:uppercase; letter-spacing:1px;}
+.modal-box .praise{ font-family:var(--font-display); font-weight:700; font-size:18px; margin:14px 0 20px; color:var(--navy-900); }
+
+/* confetti canvas */
+#confettiCanvas{ position:fixed; inset:0; pointer-events:none; z-index:60; }
+
+/* translation toggle box (kept generic / unused if no reading passage) */
+.hidden{ display:none !important; }
+
+@media (max-width:600px){
+  .card, .section-card{ padding:22px 16px; }
+  .choice-pair{ flex-direction:column; }
+}
+</style>
+</head>
+<body>
+
+<!-- floating school-themed SVG background shapes -->
+<div id="floatLayer"></div>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="page">
+
+  <div class="brandbar">
+    <div class="eyebrow">Unit 1 · My New School</div>
+    <h1>My New School — Grammar &amp; Practice Quest</h1>
+    <div class="teacher">Teacher: Ms Tuyet Mai — FTU</div>
+  </div>
+
+  <!-- ============= LOGIN SCREEN ============= -->
+  <div id="loginScreen">
+    <div class="card">
+      <div class="logo-badge">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z" fill="#fff"/><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" fill="#fff" opacity="0.8"/></svg>
+      </div>
+      <h2>Welcome, learner!</h2>
+      <p class="sub">Nhập tên và mật khẩu để bắt đầu hành trình chinh phục Unit 1</p>
+      <div class="field">
+        <label for="studentName">Họ và tên</label>
+        <input type="text" id="studentName" placeholder="VD: Nguyễn Văn A">
+      </div>
+      <div class="field">
+        <label for="studentPass">Mật khẩu</label>
+        <input type="password" id="studentPass" placeholder="Nhập mật khẩu">
+      </div>
+      <div id="loginError"></div>
+      <button class="btn" style="width:100%;" onclick="tryLogin()">Bắt đầu học ▶</button>
+    </div>
+  </div>
+
+  <!-- ============= QUIZ SCREEN ============= -->
+  <div id="quizScreen" class="hidden" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+
+    <div id="pathBar">
+      <div class="path-node" data-sec="read"><div class="path-dot">R</div><span>Reading</span></div>
+      <div class="path-line"></div>
+      <div class="path-node" data-sec="2"><div class="path-dot">II</div><span>Neg/Ques</span></div>
+      <div class="path-line"></div>
+      <div class="path-node" data-sec="3"><div class="path-dot">III</div><span>Choose</span></div>
+      <div class="path-line"></div>
+      <div class="path-node" data-sec="4"><div class="path-dot">IV</div><span>Best Ans</span></div>
+      <div class="path-line"></div>
+      <div class="path-node" data-sec="5"><div class="path-dot">V</div><span>Correction</span></div>
+      <div class="path-line"></div>
+      <div class="path-node" data-sec="6"><div class="path-dot">VI</div><span>Vocab</span></div>
+      <div class="path-line"></div>
+      <div class="path-node" data-sec="f1"><div class="path-dot">F1</div><span>Rearrange</span></div>
+      <div class="path-line"></div>
+      <div class="path-node" data-sec="f2"><div class="path-dot">F2</div><span>Rewrite</span></div>
+    </div>
+
+    <!-- Section Reading -->
+    <div class="section-card" id="sectionread">
+      <div class="section-head">
+        <span class="tag">Reading · Trắc nghiệm</span>
+        <h2>Read the passage and answer the questions.</h2>
+        <p>Đọc đoạn văn, xem từ vựng và bản dịch nếu cần, sau đó chọn đáp án đúng cho mỗi câu hỏi.</p>
+      </div>
+      <div id="read-glossary-box"></div>
+      <div id="read-passage-box"></div>
+      <div id="read-questions"></div>
+      <div class="section-nav">
+        <div></div>
+        <button class="btn" onclick="goToSection('2')">Tiếp theo: Phần II ▶</button>
+      </div>
+    </div>
+
+    <!-- Section II -->
+    <div class="section-card" id="section2">
+      <div class="section-head">
+        <span class="tag">Phần II · Tự luận</span>
+        <h2>Change the sentences into the negative form and question form.</h2>
+        <p>Viết lại mỗi câu ở dạng phủ định và dạng câu hỏi. Gõ câu trả lời rồi bấm "Kiểm tra".</p>
+      </div>
+      <div id="s2-container"></div>
+      <div class="section-nav">
+        <button class="btn secondary" onclick="goToSection('read')">◀ Quay lại</button>
+        <button class="btn" onclick="goToSection('3')">Tiếp theo: Phần III ▶</button>
+      </div>
+    </div>
+
+    <!-- Section III -->
+    <div class="section-card" id="section3">
+      <div class="section-head">
+        <span class="tag">Phần III · Chọn đáp án đúng</span>
+        <h2>Choose the correct answer.</h2>
+        <p>Chọn cách diễn đạt đúng theo quy tắc vị trí trạng từ chỉ tần suất.</p>
+      </div>
+      <div id="s3-container"></div>
+      <div class="section-nav">
+        <button class="btn secondary" onclick="goToSection('2')">◀ Quay lại</button>
+        <button class="btn" onclick="goToSection('4')">Tiếp theo: Phần IV ▶</button>
+      </div>
+    </div>
+
+    <!-- Section IV -->
+    <div class="section-card" id="section4">
+      <div class="section-head">
+        <span class="tag">Phần IV · Trắc nghiệm</span>
+        <h2>Choose the best answer to complete the sentences.</h2>
+        <p>Chọn đáp án A, B, C hoặc D phù hợp nhất.</p>
+      </div>
+      <div id="s4-container"></div>
+      <div class="section-nav">
+        <button class="btn secondary" onclick="goToSection('3')">◀ Quay lại</button>
+        <button class="btn" onclick="goToSection('5')">Tiếp theo: Phần V ▶</button>
+      </div>
+    </div>
+
+    <!-- Section V -->
+    <div class="section-card" id="section5">
+      <div class="section-head">
+        <span class="tag">Phần V · Sửa lỗi sai</span>
+        <h2>Choose the word or phrase that needs correcting.</h2>
+        <p>Chọn phần được gạch chân cần sửa để câu đúng ngữ pháp.</p>
+      </div>
+      <div id="s5-container"></div>
+      <div class="section-nav">
+        <button class="btn secondary" onclick="goToSection('4')">◀ Quay lại</button>
+        <button class="btn" onclick="goToSection('6')">Tiếp theo: Phần VI ▶</button>
+      </div>
+    </div>
+
+    <!-- Section VI - Vocabulary fill in the blank -->
+    <div class="section-card" id="section6">
+      <div class="section-head">
+        <span class="tag">Phần VI · Điền từ</span>
+        <h2>Fill in each blank with a word in the box.</h2>
+        <p>Bấm vào ô trống để mở danh sách từ, chọn từ phù hợp — hệ thống chấm ngay lập tức.</p>
+      </div>
+      <div id="s6-wordbank"></div>
+      <div id="s6-container"></div>
+      <div class="section-nav">
+        <button class="btn secondary" onclick="goToSection('5')">◀ Quay lại</button>
+        <button class="btn" onclick="goToSection('f1')">Tiếp theo: Phần F.I ▶</button>
+      </div>
+    </div>
+
+    <!-- Section F.I - Rearrange words -->
+    <div class="section-card" id="sectionf1">
+      <div class="section-head">
+        <span class="tag">F. Writing · I · Tự luận</span>
+        <h2>Rearrange the words to make meaningful sentences.</h2>
+        <p>Sắp xếp lại các từ cho sẵn thành câu có nghĩa, gõ câu trả lời rồi bấm "Kiểm tra".</p>
+      </div>
+      <div id="f1-container"></div>
+      <div class="section-nav">
+        <button class="btn secondary" onclick="goToSection('6')">◀ Quay lại</button>
+        <button class="btn" onclick="goToSection('f2')">Tiếp theo: Phần F.II ▶</button>
+      </div>
+    </div>
+
+    <!-- Section F.II - Rewrite with brackets -->
+    <div class="section-card" id="sectionf2">
+      <div class="section-head">
+        <span class="tag">F. Writing · II · Tự luận</span>
+        <h2>Rewrite the sentences so that it has the words in brackets.</h2>
+        <p>Viết lại câu, thêm đúng vị trí từ trong ngoặc, rồi bấm "Kiểm tra".</p>
+      </div>
+      <div id="f2-container"></div>
+      <div class="section-nav">
+        <button class="btn secondary" onclick="goToSection('f1')">◀ Quay lại</button>
+        <div></div>
+      </div>
+    </div>
+
+    <div id="submitBar">
+      <button class="btn gold" onclick="submitAll()">🏁 Nộp bài</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============= RESULT MODAL ============= -->
+<div class="modal-overlay" id="resultModal">
+  <div class="modal-box">
+    <div class="score-label">Điểm của bạn</div>
+    <div class="score-num" id="finalScore">0/35</div>
+    <div class="praise" id="praiseText"></div>
+    <button class="btn" onclick="closeModal()">Đóng</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   FLOATING SCHOOL-THEMED BACKGROUND SHAPES (clouds, stars, books,
+   pencils, apples) — purely decorative, aria-hidden.
+   ============================================================ */
+(function(){
+  const shapes = [
+    // cloud
+    `<svg viewBox="0 0 64 40" width="70" height="44"><path d="M14 30a10 10 0 0 1-2-19.8A13 13 0 0 1 37 8a9 9 0 0 1 11 12.6A8 8 0 0 1 46 30H14z" fill="#ffffff"/></svg>`,
+    // star
+    `<svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 2l2.9 6.9L22 9.6l-5.5 4.8L18 22l-6-3.9L6 22l1.5-7.6L2 9.6l7.1-.7L12 2z" fill="#FFC93C"/></svg>`,
+    // book
+    `<svg viewBox="0 0 48 40" width="46" height="38"><path d="M4 6c6-4 14-4 20 0v28c-6-4-14-4-20 0V6z" fill="#8db2e6"/><path d="M44 6c-6-4-14-4-20 0v28c6-4 14-4 20 0V6z" fill="#3f6fb5"/></svg>`,
+    // pencil
+    `<svg viewBox="0 0 12 48" width="18" height="52"><rect x="2" y="10" width="8" height="34" fill="#FFC93C"/><polygon points="2,10 10,10 6,0" fill="#e7e9f2"/><rect x="2" y="38" width="8" height="6" fill="#c9a227"/></svg>`,
+    // apple
+    `<svg viewBox="0 0 40 40" width="34" height="34"><path d="M20 12c-7 0-12 6-12 14 0 8 5 12 9 12 2 0 3-1 3-1s1 1 3 1c4 0 9-4 9-12 0-8-5-14-12-14z" fill="#ff6b6b"/><rect x="18" y="4" width="3" height="9" fill="#5a8f3c"/></svg>`
+  ];
+  const layer = document.getElementById('floatLayer');
+  const count = window.innerWidth < 600 ? 10 : 18;
+  for(let i=0;i<count;i++){
+    const wrap = document.createElement('div');
+    wrap.className = 'float-shape';
+    wrap.innerHTML = shapes[i % shapes.length];
+    const left = Math.random()*100;
+    const dur = 18 + Math.random()*22;
+    const delay = -Math.random()*dur;
+    const scale = 0.6 + Math.random()*1.1;
+    wrap.style.left = left+'vw';
+    wrap.style.animationDuration = dur+'s';
+    wrap.style.animationDelay = delay+'s';
+    wrap.style.transform = 'scale('+scale+')';
+    layer.appendChild(wrap);
+  }
+})();
+
+/* ============================================================
+   WEB AUDIO — Ding (correct) / Buzz (wrong)
+   ============================================================ */
+let audioCtx;
+function getCtx(){ if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); return audioCtx; }
+function playDing(){
+  const ctx = getCtx();
+  const now = ctx.currentTime;
+  [880,1318].forEach((freq,i)=>{
+    const o = ctx.createOscillator(); const g = ctx.createGain();
+    o.type='sine'; o.frequency.value=freq;
+    g.gain.setValueAtTime(0.0001, now+i*0.09);
+    g.gain.exponentialRampToValueAtTime(0.25, now+i*0.09+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, now+i*0.09+0.35);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(now+i*0.09); o.stop(now+i*0.09+0.4);
+  });
+}
+function playBuzz(){
+  const ctx = getCtx();
+  const now = ctx.currentTime;
+  const o = ctx.createOscillator(); const g = ctx.createGain();
+  o.type='sawtooth'; o.frequency.setValueAtTime(160, now);
+  o.frequency.exponentialRampToValueAtTime(80, now+0.3);
+  g.gain.setValueAtTime(0.001, now);
+  g.gain.exponentialRampToValueAtTime(0.22, now+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, now+0.35);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(now); o.stop(now+0.4);
+}
+
+/* ============================================================
+   CONFETTI
+   ============================================================ */
+function fireConfetti(){
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  const colors = ['#00D26A','#FFC93C','#3f6fb5','#FF4757','#8db2e6'];
+  const particles = Array.from({length:70}, ()=>({
+    x: Math.random()*canvas.width,
+    y: -20 - Math.random()*canvas.height*0.4,
+    r: 4+Math.random()*5,
+    c: colors[Math.floor(Math.random()*colors.length)],
+    vy: 2+Math.random()*3,
+    vx: -2+Math.random()*4,
+    rot: Math.random()*360,
+    vr: -6+Math.random()*12
+  }));
+  let frame = 0;
+  function tick(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+      ctx.save();
+      ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.c;
+      ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);
+      ctx.restore();
+    });
+    frame++;
+    if(frame<110) requestAnimationFrame(tick);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  tick();
+}
+
+/* ============================================================
+   LOGIN
+   ============================================================ */
+function tryLogin(){
+  const name = document.getElementById('studentName').value.trim();
+  const pass = document.getElementById('studentPass').value.trim();
+  const errBox = document.getElementById('loginError');
+  const card = document.querySelector('#loginScreen .card');
+  if(!name){
+    errBox.textContent = 'Vui lòng nhập tên của bạn.';
+    card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+    playBuzz();
+    return;
+  }
+  if(pass !== '1309'){
+    errBox.textContent = 'Sai mật khẩu. Vui lòng thử lại.';
+    card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+    playBuzz();
+    return;
+  }
+  errBox.textContent = '';
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  window.studentName = name;
+  goToSection('read');
+}
+
+/* ============================================================
+   NAVIGATION between sections (progress path)
+   ============================================================ */
+const sectionOrder = ['read','2','3','4','5','6','f1','f2'];
+function goToSection(n){
+  n = String(n);
+  document.querySelectorAll('.section-card').forEach(el=>el.classList.remove('visible'));
+  document.getElementById('section'+n).classList.add('visible');
+  const targetIdx = sectionOrder.indexOf(n);
+  document.querySelectorAll('.path-node').forEach(node=>{
+    const sec = node.dataset.sec;
+    const idx = sectionOrder.indexOf(sec);
+    node.classList.toggle('active', sec===n);
+    node.classList.toggle('done', idx<targetIdx);
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ============================================================
+   SECTION II DATA — free-text negative & question forms
+   ============================================================ */
+const s2Data = [
+  { s:"Joe uses pencils with erasers on top.",
+    neg:["joe doesnt use pencils with erasers on top"],
+    q:["does joe use pencils with erasers on top"],
+    expl:"Chủ ngữ <b>Joe</b> (số ít, ngôi thứ 3) + động từ thường <b>uses</b> → dùng trợ động từ <b>does</b>. Phủ định: <i>doesn't use</i>. Câu hỏi: đảo <b>Does</b> lên đầu câu, động từ chính trở về nguyên mẫu <i>use</i>." },
+  { s:"Henderson reads many science books.",
+    neg:["henderson doesnt read many science books"],
+    q:["does henderson read many science books"],
+    expl:"Henderson là danh từ riêng số ít → trợ động từ <b>does</b>. Phủ định: <i>doesn't read</i>. Câu hỏi: <i>Does Henderson read...?</i>" },
+  { s:"Jennifer is busy with her homework.",
+    neg:["jennifer isnt busy with her homework","jennifer is not busy with her homework"],
+    q:["is jennifer busy with her homework"],
+    expl:"Câu có động từ <b>to be</b> (is) → phủ định và câu hỏi không cần trợ động từ do/does, chỉ cần thêm <b>not</b> hoặc đảo <b>is</b> lên đầu câu." },
+  { s:"We go to the classroom in sequence.",
+    neg:["we dont go to the classroom in sequence"],
+    q:["do we go to the classroom in sequence"],
+    expl:"Chủ ngữ <b>We</b> (số nhiều) + động từ thường → trợ động từ <b>do</b>. Phủ định: <i>don't go</i>. Câu hỏi: <i>Do we go...?</i>" },
+  { s:"I come straight home after school.",
+    neg:["i dont come straight home after school"],
+    q:["do i come straight home after school"],
+    expl:"Chủ ngữ <b>I</b> luôn đi với trợ động từ <b>do</b>. Phủ định: <i>don't come</i>. Câu hỏi: <i>Do I come...?</i>" },
+  { s:"The playground of the school is full of people.",
+    neg:["the playground of the school isnt full of people","the playground of the school is not full of people"],
+    q:["is the playground of the school full of people"],
+    expl:"Chủ ngữ chính là <b>the playground</b> (số ít) đi với <b>is</b>. Đây là động từ to be nên chỉ cần thêm <i>not</i> hoặc đảo <i>is</i> lên đầu." },
+  { s:"Albert is her classmate in junior high school.",
+    neg:["albert isnt her classmate in junior high school","albert is not her classmate in junior high school"],
+    q:["is albert her classmate in junior high school"],
+    expl:"Albert (số ít) + <b>is</b> → phủ định thêm <i>not</i>, câu hỏi đảo <i>Is</i> lên đầu câu." },
+  { s:"They do experiments in the greenhouse.",
+    neg:["they dont do experiments in the greenhouse"],
+    q:["do they do experiments in the greenhouse"],
+    expl:"Chủ ngữ <b>They</b> (số nhiều) + động từ thường <b>do</b> (làm) → trợ động từ cũng là <b>do</b>. Phủ định: <i>don't do</i>. Câu hỏi: <i>Do they do...?</i>" },
+  { s:"The teacher gives paper to all the children.",
+    neg:["the teacher doesnt give paper to all the children"],
+    q:["does the teacher give paper to all the children"],
+    expl:"<b>The teacher</b> số ít, ngôi 3 → trợ động từ <b>does</b>. Phủ định: <i>doesn't give</i>. Câu hỏi: <i>Does the teacher give...?</i>" },
+  { s:"Physics and English are your favourite subjects.",
+    neg:["physics and english arent your favourite subjects","physics and english are not your favourite subjects","physics and english arent your favorite subjects","physics and english are not your favorite subjects"],
+    q:["are physics and english your favourite subjects","are physics and english your favorite subjects"],
+    expl:"Hai chủ ngữ nối bằng <b>and</b> → số nhiều, đi với <b>are</b>. Phủ định: <i>aren't</i>. Câu hỏi: đảo <i>Are</i> lên đầu câu." }
+];
+
+function normalize(str){
+  return str.toLowerCase()
+    .replace(/[?.!,]/g,'')
+    .replace(/'/g,'')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+
+function renderSection2(){
+  const box = document.getElementById('s2-container');
+  s2Data.forEach((item,idx)=>{
+    const block = document.createElement('div');
+    block.className = 'q-block';
+    block.id = 's2-block-'+idx;
+    block.innerHTML = `
+      <div class="q-text"><span class="q-num">${idx+1}</span><span>${item.s}</span></div>
+      <div class="essay-inputs">
+        <div class="essay-row">
+          <label>Negative form</label>
+          <input type="text" id="s2-neg-${idx}" placeholder="Type the negative sentence...">
+        </div>
+        <div class="essay-row">
+          <label>Question form</label>
+          <input type="text" id="s2-q-${idx}" placeholder="Type the question...">
+        </div>
+      </div>
+      <button class="btn secondary essay-check-btn" onclick="checkS2(${idx})">✓ Kiểm tra</button>
+      <div class="feedback" id="s2-fb-${idx}"></div>
+      <div class="explanation" id="s2-ex-${idx}"><b>Giải thích:</b> ${item.expl}<br><b>Gợi ý đáp án:</b> ${capFirst(item.neg[0])}. / ${capFirst(item.q[0])}?</div>
+    `;
+    box.appendChild(block);
+  });
+}
+function capFirst(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+window.score = { read:0, s2:0, s3:0, s4:0, s5:0, s6:0, f1:0, f2:0 };
+window.answered = { read:{}, s2:{}, s3:{}, s4:{}, s5:{}, s6:{}, f1:{}, f2:{} };
+
+function checkS2(idx){
+  if(window.answered.s2[idx]) return;
+  const negVal = normalize(document.getElementById('s2-neg-'+idx).value);
+  const qVal = normalize(document.getElementById('s2-q-'+idx).value);
+  const item = s2Data[idx];
+  const negOk = item.neg.some(a=>normalize(a)===negVal);
+  const qOk = item.q.some(a=>normalize(a)===qVal);
+  const block = document.getElementById('s2-block-'+idx);
+  const fb = document.getElementById('s2-fb-'+idx);
+  const ex = document.getElementById('s2-ex-'+idx);
+  window.answered.s2[idx] = true;
+  ex.classList.add('show');
+  fb.classList.add('show');
+  if(negOk && qOk){
+    block.classList.add('answered-correct');
+    fb.classList.add('ok'); fb.innerHTML = '✅ Chính xác! Cả hai câu đều đúng.';
+    playDing(); fireConfetti();
+    window.score.s2++;
+  } else {
+    block.classList.add('answered-wrong');
+    fb.classList.add('bad');
+    let msg = '❌ Chưa đúng — ';
+    msg += negOk? 'câu phủ định đúng, ' : 'câu phủ định chưa đúng, ';
+    msg += qOk? 'câu hỏi đúng.' : 'câu hỏi chưa đúng.';
+    fb.innerHTML = msg;
+    block.classList.remove('shake'); void block.offsetWidth; block.classList.add('shake');
+    playBuzz();
+  }
+}
+
+/* ============================================================
+   SECTION III DATA — pick correct word-order option
+   ============================================================ */
+const s3Data = [
+  { before:"", opts:["Rarely he","He rarely"], after:" gets up before noon.", correct:1,
+    expl:"Trạng từ chỉ tần suất (<b>rarely</b>) thường đứng <b>sau chủ ngữ, trước động từ thường</b> trong câu khẳng định, không mở đầu câu." },
+  { before:"She ", opts:["never swims","swims never"], after:" in the sea.", correct:0,
+    expl:"<b>never</b> đứng trước động từ thường (<i>swims</i>), không đứng sau." },
+  { before:"", opts:["Never I see","I never see"], after:" Julia at any school festivals.", correct:1,
+    expl:"Trật tự đúng: Chủ ngữ (I) + trạng từ tần suất (never) + động từ thường (see)." },
+  { before:"This cinema ", opts:["often doesn't","doesn't often"], after:" offer free tickets.", correct:1,
+    expl:"Với câu phủ định có trợ động từ <b>doesn't</b>, trạng từ tần suất đứng <b>sau</b> trợ động từ và trước động từ chính: <i>doesn't often offer</i>." },
+  { before:"Those kids ", opts:["always are","are always"], after:" late for breakfast.", correct:1,
+    expl:"Với động từ <b>to be</b> (are), trạng từ tần suất đứng <b>ngay sau</b> động từ to be: <i>are always</i>." },
+  { before:"Michael ", opts:["is rarely","rarely is"], after:" angry at his friends.", correct:0,
+    expl:"Động từ to be (is) + trạng từ tần suất: <i>is rarely</i>, không đảo ngược." },
+  { before:"Brian ", opts:["isn't usually","usually isn't"], after:" satisfied with his marks.", correct:0,
+    expl:"Trợ động từ to be phủ định (isn't) đứng trước trạng từ tần suất: <i>isn't usually</i>." },
+  { before:"Simon ", opts:["often leaves","leaves often"], after:" home for school before 7 a.m.", correct:0,
+    expl:"Trạng từ tần suất đứng trước động từ thường: <i>often leaves</i>." },
+  { before:"She ", opts:["sometimes has","has sometimes"], after:" a walk in the evenings.", correct:0,
+    expl:"<b>sometimes</b> đứng trước động từ thường <i>has</i>." },
+  { before:"We ", opts:["seldom write","don't seldom write"], after:" to our grandfather.", correct:0,
+    expl:"<b>seldom</b> (hiếm khi) đã mang nghĩa phủ định, không thể dùng cùng <b>don't</b> vì sẽ tạo ra phủ định kép (double negative) sai ngữ pháp." }
+];
+
+function renderSection3(){
+  const box = document.getElementById('s3-container');
+  s3Data.forEach((item,idx)=>{
+    const block = document.createElement('div');
+    block.className = 'q-block';
+    block.id = 's3-block-'+idx;
+    block.innerHTML = `
+      <div class="q-text"><span class="q-num">${idx+1}</span><span>${item.before}<u style="text-decoration:none;color:var(--blue-500)">( ${item.opts[0]} / ${item.opts[1]} )</u>${item.after}</span></div>
+      <div class="choice-pair" id="s3-pair-${idx}">
+        <button class="pill" onclick="checkS3(${idx},0)">${item.opts[0]}</button>
+        <button class="pill" onclick="checkS3(${idx},1)">${item.opts[1]}</button>
+      </div>
+      <div class="feedback" id="s3-fb-${idx}"></div>
+      <div class="explanation" id="s3-ex-${idx}"><b>Giải thích:</b> ${item.expl}</div>
+    `;
+    box.appendChild(block);
+  });
+}
+function checkS3(idx,picked){
+  if(window.answered.s3[idx]) return;
+  window.answered.s3[idx] = true;
+  const item = s3Data[idx];
+  const pair = document.getElementById('s3-pair-'+idx).children;
+  const block = document.getElementById('s3-block-'+idx);
+  const fb = document.getElementById('s3-fb-'+idx);
+  document.getElementById('s3-ex-'+idx).classList.add('show');
+  fb.classList.add('show');
+  for(let b of pair) b.disabled = true;
+  if(picked === item.correct){
+    pair[picked].classList.add('correct-pick');
+    block.classList.add('answered-correct');
+    fb.classList.add('ok'); fb.innerHTML = '✅ Chính xác!';
+    playDing(); fireConfetti();
+    window.score.s3++;
+  } else {
+    pair[picked].classList.add('wrong-pick');
+    pair[item.correct].classList.add('reveal-correct');
+    block.classList.add('answered-wrong');
+    fb.classList.add('bad'); fb.innerHTML = '❌ Sai rồi. Đáp án đúng là: <b>'+item.opts[item.correct]+'</b>';
+    block.classList.remove('shake'); void block.offsetWidth; block.classList.add('shake');
+    playBuzz();
+  }
+}
+
+/* ============================================================
+   SECTION IV DATA — 4-option MCQ (shuffled on load)
+   ============================================================ */
+const s4Data = [
+  { q:"Linh ______ lunch with her best friend.",
+    opts:["always have","always has","has always","have always"], correct:1,
+    expl:"Chủ ngữ <b>Linh</b> số ít → động từ thêm <b>-s</b> (has). Trạng từ tần suất <b>always</b> đứng trước động từ thường: <i>always has</i>." },
+  { q:"Your school bag ______ heavy.",
+    opts:["looks","look","is look","are look"], correct:0,
+    expl:"<b>Your school bag</b> số ít + động từ liên kết (linking verb) <b>look</b> mang nghĩa \"trông có vẻ\" → chia <b>looks</b>. Không dùng \"is look\"." },
+  { q:"We ______ shuttlecock at break time.",
+    opts:["often plays","play often","often play","plays often"], correct:2,
+    expl:"Chủ ngữ <b>We</b> số nhiều → động từ giữ nguyên <b>play</b> (không thêm s). Trạng từ tần suất đứng trước động từ thường: <i>often play</i>." },
+  { q:"The food in the canteen ______ quite good.",
+    opts:["usually are","are usually","usually is","is usually"], correct:3,
+    expl:"<b>The food</b> là danh từ không đếm được, số ít → <b>is</b>. Với to be, trạng từ tần suất đứng sau: <i>is usually</i>." },
+  { q:"I ______ football, but my brother ______ badminton.",
+    opts:["likes - like","like - likes","am like - is like","like - is likes"], correct:1,
+    expl:"<b>I</b> đi với động từ nguyên mẫu <b>like</b>; <b>my brother</b> số ít ngôi 3 → <b>likes</b>." },
+  { q:"Julia ______ excited when a new school year ______.",
+    opts:["feels always - starts","feel always - start","always feels - start","always feels - starts"], correct:3,
+    expl:"Cả hai vế đều là chủ ngữ số ít (Julia, a new school year) → động từ thêm -s: <b>feels, starts</b>. Trạng từ tần suất <b>always</b> đứng trước động từ thường: <i>always feels</i>." },
+  { q:"______ worried about my results at school.",
+    opts:["I never am","Never I am","I am never","I'm not never"], correct:2,
+    expl:"Với động từ to be (am), trạng từ tần suất đứng ngay sau: <i>I am never</i>. \"I'm not never\" là phủ định kép, sai ngữ pháp." },
+  { q:"I ______ my cousin by his real name.",
+    opts:["usually don't call","don't call usually","don't usually call","doesn't usually call"], correct:2,
+    expl:"Chủ ngữ <b>I</b> đi với <b>don't</b>. Trạng từ tần suất đứng sau trợ động từ phủ định, trước động từ chính: <i>don't usually call</i>." },
+  { q:"Hector ______ the last one to leave the room.",
+    opts:["never is","is never","isn't never","never isn't"], correct:1,
+    expl:"Với to be (is), trạng từ tần suất đứng ngay sau: <i>is never</i>." },
+  { q:"Our teacher ______ strict when he ______ a lesson.",
+    opts:["is always - has","is always - have","always is - has","always is - have"], correct:0,
+    expl:"<b>Our teacher</b> và <b>he</b> đều số ít → <b>is</b> và <b>has</b>. Với to be, trạng từ đứng sau: <i>is always</i>." }
+];
+
+function shuffleWithAnswer(opts, correctIdx){
+  const arr = opts.map((text,i)=>({text, isCorrect:i===correctIdx}));
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+function renderSection4(){
+  const box = document.getElementById('s4-container');
+  s4Data.forEach((item,idx)=>{
+    const shuffled = shuffleWithAnswer(item.opts, item.correct);
+    const letters = ['A','B','C','D'];
+    const block = document.createElement('div');
+    block.className = 'q-block';
+    block.id = 's4-block-'+idx;
+    let optsHtml = '<div class="mcq-list" id="s4-list-'+idx+'">';
+    shuffled.forEach((o,i)=>{
+      optsHtml += `<button class="mcq-opt" data-correct="${o.isCorrect}" onclick="checkS4(${idx}, this)"><span class="letter">${letters[i]}</span><span>${o.text}</span></button>`;
+    });
+    optsHtml += '</div>';
+    block.innerHTML = `
+      <div class="q-text"><span class="q-num">${idx+1}</span><span>${item.q}</span></div>
+      ${optsHtml}
+      <div class="feedback" id="s4-fb-${idx}"></div>
+      <div class="explanation" id="s4-ex-${idx}"><b>Giải thích:</b> ${item.expl}</div>
+    `;
+    box.appendChild(block);
+  });
+}
+function checkS4(idx, el){
+  if(window.answered.s4[idx]) return;
+  window.answered.s4[idx] = true;
+  const list = document.getElementById('s4-list-'+idx).children;
+  const block = document.getElementById('s4-block-'+idx);
+  const fb = document.getElementById('s4-fb-'+idx);
+  document.getElementById('s4-ex-'+idx).classList.add('show');
+  fb.classList.add('show');
+  const isCorrect = el.dataset.correct === 'true';
+  for(let b of list){ b.disabled = true; b.classList.add('locked'); }
+  if(isCorrect){
+    el.classList.add('correct-pick');
+    block.classList.add('answered-correct');
+    fb.classList.add('ok'); fb.innerHTML='✅ Chính xác!';
+    playDing(); fireConfetti();
+    window.score.s4++;
+  } else {
+    el.classList.add('wrong-pick');
+    for(let b of list){ if(b.dataset.correct==='true') b.classList.add('reveal-correct'); }
+    block.classList.add('answered-wrong');
+    fb.classList.add('bad'); fb.innerHTML='❌ Sai rồi, xem đáp án đúng bên trên.';
+    block.classList.remove('shake'); void block.offsetWidth; block.classList.add('shake');
+    playBuzz();
+  }
+}
+
+/* ============================================================
+   SECTION V DATA — underline-error correction (A/B/C/D)
+   ============================================================ */
+const s5Data = [
+  { parts:[
+      {t:"How ", u:false},{t:"are", u:true, letter:"A"},{t:" your", u:true, letter:"B"},
+      {t:" first day ", u:false},{t:"at", u:true, letter:"C"},{t:" school, Duong?", u:false}
+    ],
+    correct:"A",
+    corrected:"How is your first day at school, Duong?",
+    expl:"Chủ ngữ thật của câu là <b>your first day</b> (số ít) → phải dùng <b>is</b>, không dùng <b>are</b>. Sửa: <i>How is your first day at school, Duong?</i>" },
+  { parts:[
+      {t:"Huong and Duyen ", u:false},{t:"doesn't", u:true, letter:"A"},{t:" have", u:true, letter:"B"},
+      {t:" English lessons ", u:false},{t:"on", u:true, letter:"C"},{t:" Tuesdays.", u:true, letter:"D"}
+    ],
+    correct:"A",
+    corrected:"Huong and Duyen don't have English lessons on Tuesdays.",
+    expl:"Chủ ngữ <b>Huong and Duyen</b> là số nhiều (nối bằng and) → phải dùng trợ động từ <b>don't</b>, không dùng <b>doesn't</b>." },
+  { parts:[
+      {t:"My ", u:false},{t:"cousin's", u:true, letter:"A"},{t:" school ", u:false},
+      {t:"is", u:true, letter:"B"},{t:" has 7 classes ", u:false},{t:"and", u:true, letter:"C"},
+      {t:" about 300 students.", u:true, letter:"D"}
+    ],
+    correct:"B",
+    corrected:"My cousin's school has 7 classes and about 300 students.",
+    expl:"Câu chỉ cần một động từ chính là <b>has</b>. Từ <b>is</b> bị thừa, tạo ra hai động từ liên tiếp sai ngữ pháp → cần bỏ <b>is</b>." },
+  { parts:[
+      {t:"She ", u:false},{t:"always", u:true, letter:"A"},{t:" is", u:true, letter:"B"},
+      {t:" punctual, but her friend ", u:false},{t:"is", u:true, letter:"C"},{t:" always", u:true, letter:"D"},{t:" late.", u:false}
+    ],
+    correct:"A",
+    corrected:"She is always punctual, but her friend is always late.",
+    expl:"Với động từ to be, trạng từ tần suất phải đứng <b>sau</b> to be: <i>is always</i>, không phải <i>always is</i>. Vế sau (is always) đã đúng và dùng làm mẫu đối chiếu." },
+  { parts:[
+      {t:"I ", u:false},{t:"do", u:true, letter:"A"},{t:" my ", u:false},{t:"homework", u:true, letter:"B"},
+      {t:" and ", u:false},{t:"watches", u:true, letter:"C"},{t:" TV ", u:false},{t:"every", u:true, letter:"D"},{t:" evening.", u:false}
+    ],
+    correct:"C",
+    corrected:"I do my homework and watch TV every evening.",
+    expl:"Hai động từ <b>do</b> và <b>watch</b> cùng chia theo chủ ngữ <b>I</b> (nguyên mẫu, không thêm -s). Từ <b>watches</b> sai vì đã tự ý thêm -s → sửa thành <b>watch</b>." }
+];
+
+function renderSection5(){
+  const box = document.getElementById('s5-container');
+  s5Data.forEach((item,idx)=>{
+    const block = document.createElement('div');
+    block.className = 'q-block';
+    block.id = 's5-block-'+idx;
+    let sentenceHtml = '';
+    item.parts.forEach(p=>{
+      if(p.u) sentenceHtml += `<u>${p.t}</u><span class="opt-letter-badge" data-letter="${p.letter}">${p.letter}</span>`;
+      else sentenceHtml += p.t;
+    });
+    const letters = ['A','B','C','D'];
+    let optsHtml = '<div class="mcq-list" id="s5-list-'+idx+'">';
+    letters.forEach(L=>{
+      const seg = item.parts.find(p=>p.letter===L);
+      if(!seg) return;
+      optsHtml += `<button class="mcq-opt" data-letter="${L}" onclick="checkS5(${idx}, this)"><span class="letter">${L}</span><span>${seg.t.trim()}</span></button>`;
+    });
+    optsHtml += '</div>';
+    block.innerHTML = `
+      <div class="q-text"><span class="q-num">${idx+1}</span></div>
+      <div class="sentence-display">${sentenceHtml}</div>
+      ${optsHtml}
+      <div class="feedback" id="s5-fb-${idx}"></div>
+      <div class="explanation" id="s5-ex-${idx}"><b>Giải thích:</b> ${item.expl}<br><b>Câu đúng:</b> ${item.corrected}</div>
+    `;
+    box.appendChild(block);
+  });
+}
+function checkS5(idx, el){
+  if(window.answered.s5[idx]) return;
+  window.answered.s5[idx] = true;
+  const item = s5Data[idx];
+  const list = document.getElementById('s5-list-'+idx).children;
+  const block = document.getElementById('s5-block-'+idx);
+  const fb = document.getElementById('s5-fb-'+idx);
+  document.getElementById('s5-ex-'+idx).classList.add('show');
+  fb.classList.add('show');
+  const picked = el.dataset.letter;
+  for(let b of list){ b.disabled = true; b.classList.add('locked'); }
+  if(picked === item.correct){
+    el.classList.add('correct-pick');
+    block.classList.add('answered-correct');
+    fb.classList.add('ok'); fb.innerHTML='✅ Chính xác!';
+    playDing(); fireConfetti();
+    window.score.s5++;
+  } else {
+    el.classList.add('wrong-pick');
+    for(let b of list){ if(b.dataset.letter===item.correct) b.classList.add('reveal-correct'); }
+    block.classList.add('answered-wrong');
+    fb.classList.add('bad'); fb.innerHTML='❌ Sai rồi. Đáp án đúng: <b>'+item.correct+'</b>';
+    block.classList.remove('shake'); void block.offsetWidth; block.classList.add('shake');
+    playBuzz();
+  }
+}
+
+/* ============================================================
+   READING SECTION — passage converted into multiple choice
+   ============================================================ */
+const readingData = {
+  passageEn: [
+    "A primary school, or an elementary school, is a school for children between the ages of about six and twelve. It comes after preschool. When children finish learning at primary school, they go to secondary school.",
+    "In the United Kingdom, a primary school usually comprises a nursery and the first seven years of a child's full-time learning. In Australia and the United States, primary school begins with kindergarten. It lasts for six years, usually until the fifth or sixth grade.",
+    "In Singapore, primary school refers to those students who are normally between the ages of 7 to 12. Primary School is classified as P1 to P6 for Primary 1 to Primary 6 respectively. At the end of P6, students sit for a national level Primary School Leaving Exam (PSLE) which is used for placement into Secondary School. Prior to Primary School, pupils attend Kindergarten School for 2 years."
+  ],
+  passageVi: [
+    "Trường tiểu học, hay còn gọi là trường cơ sở, là trường dành cho trẻ em trong độ tuổi từ khoảng sáu đến mười hai tuổi. Nó diễn ra sau bậc mầm non. Khi trẻ hoàn thành chương trình tiểu học, các em sẽ lên học ở trường trung học cơ sở.",
+    "Tại Vương quốc Anh, trường tiểu học thường bao gồm bậc mẫu giáo (nursery) và bảy năm đầu tiên học toàn thời gian của trẻ. Tại Úc và Hoa Kỳ, bậc tiểu học bắt đầu từ lớp mẫu giáo (kindergarten) và kéo dài sáu năm, thường đến hết lớp năm hoặc lớp sáu.",
+    "Tại Singapore, bậc tiểu học dành cho học sinh trong độ tuổi từ 7 đến 12. Bậc tiểu học được chia thành các lớp từ P1 đến P6 (tương ứng Tiểu học 1 đến Tiểu học 6). Cuối lớp P6, học sinh phải tham dự kỳ thi tốt nghiệp tiểu học cấp quốc gia (PSLE) để được xét chuyển lên bậc trung học. Trước khi vào tiểu học, trẻ sẽ học 2 năm ở trường mẫu giáo."
+  ],
+  glossary: [
+    {en:"primary school", ipa:"/ˈpraɪməri skuːl/", pos:"n", vi:"trường tiểu học", syn:"elementary school"},
+    {en:"elementary school", ipa:"/ˌelɪˈmentri skuːl/", pos:"n", vi:"trường tiểu học (Mỹ)", syn:"primary school"},
+    {en:"preschool", ipa:"/ˈpriːskuːl/", pos:"n", vi:"trường mầm non", syn:"nursery school"},
+    {en:"secondary school", ipa:"/ˈsekəndri skuːl/", pos:"n", vi:"trường trung học", syn:"high school"},
+    {en:"comprise", ipa:"/kəmˈpraɪz/", pos:"v", vi:"bao gồm", syn:"consist of"},
+    {en:"nursery", ipa:"/ˈnɜːsəri/", pos:"n", vi:"nhà trẻ, mẫu giáo", syn:"kindergarten"},
+    {en:"kindergarten", ipa:"/ˈkɪndəɡɑːtn/", pos:"n", vi:"lớp mẫu giáo", syn:"nursery"},
+    {en:"grade", ipa:"/ɡreɪd/", pos:"n", vi:"lớp, khối lớp", syn:"class level"},
+    {en:"refer to", ipa:"/rɪˈfɜːr tuː/", pos:"v", vi:"đề cập đến, chỉ về", syn:"relate to"},
+    {en:"classify", ipa:"/ˈklæsɪfaɪ/", pos:"v", vi:"phân loại", syn:"categorize"},
+    {en:"leaving exam", ipa:"/ˈliːvɪŋ ɪɡˈzæm/", pos:"n", vi:"kỳ thi tốt nghiệp", syn:"graduation exam"},
+    {en:"pupil", ipa:"/ˈpjuːpl/", pos:"n", vi:"học sinh (tiểu học)", syn:"student"}
+  ],
+  questions: [
+    { q:"What is a primary school?",
+      opts:["A school for children aged about six to twelve","A school for teenagers aged thirteen to eighteen","A school that only exists in Singapore","A school students attend after secondary school"],
+      correct:0,
+      vocab:["primary school (n): trường tiểu học","teenager (n): thanh thiếu niên","secondary school (n): trường trung học"],
+      translation:"Trường tiểu học là gì?",
+      why:"Câu đầu tiên của đoạn văn nêu rõ định nghĩa: trường tiểu học dành cho trẻ trong độ tuổi khoảng 6-12. Các phương án B, C, D đều sai vì không khớp với định nghĩa này." },
+    { q:"According to the passage, primary school comes ______ preschool.",
+      opts:["after","before","during","instead of"],
+      correct:0,
+      vocab:["come after (v): diễn ra sau, tiếp nối","preschool (n): mầm non","instead of (prep): thay vì"],
+      translation:"Theo đoạn văn, bậc tiểu học diễn ra ____ bậc mầm non.",
+      why:"Đoạn văn nói rõ 'It comes after preschool' (Nó diễn ra sau bậc mầm non), nên đáp án đúng là 'after'." },
+    { q:"Where does a primary school comprise a nursery and the first seven years of a child's full-time learning?",
+      opts:["In the United Kingdom","In Australia","In the United States","In Singapore"],
+      correct:0,
+      vocab:["comprise (v): bao gồm","full-time (adj): toàn thời gian","nursery (n): nhà trẻ"],
+      translation:"Ở đâu thì trường tiểu học bao gồm nhà trẻ và bảy năm học toàn thời gian đầu tiên của trẻ?",
+      why:"Đoạn 2 nêu rõ: tại Vương quốc Anh (the United Kingdom), trường tiểu học bao gồm nursery và 7 năm học đầu tiên." },
+    { q:"Where does primary school begin with kindergarten?",
+      opts:["In the United Kingdom","In Australia and the United States","In Singapore only","In every country in the world"],
+      correct:1,
+      vocab:["kindergarten (n): lớp mẫu giáo","begin with (v): bắt đầu bằng"],
+      translation:"Ở đâu thì bậc tiểu học bắt đầu bằng lớp mẫu giáo (kindergarten)?",
+      why:"Đoạn văn ghi: 'In Australia and the United States, primary school begins with kindergarten', nên đáp án đúng là Úc và Hoa Kỳ." },
+    { q:"In Singapore, who does primary school refer to?",
+      opts:["Teachers working at primary schools","Students normally between the ages of 7 to 12","Students older than eighteen","Parents of primary school students"],
+      correct:1,
+      vocab:["refer to (v): đề cập đến, chỉ về","normally (adv): thường thì"],
+      translation:"Ở Singapore, bậc tiểu học dùng để chỉ đối tượng nào?",
+      why:"Đoạn 3 nêu: 'primary school refers to those students who are normally between the ages of 7 to 12', nên đáp án đúng là học sinh 7-12 tuổi." },
+    { q:"When do the students in Singapore sit for a national level Primary School Leaving Exam?",
+      opts:["At the beginning of Primary 1","At the end of Primary 6 (P6)","While attending Kindergarten School","After finishing Secondary School"],
+      correct:1,
+      vocab:["sit for an exam (v): tham dự / làm một kỳ thi","leaving exam (n): kỳ thi tốt nghiệp","placement (n): sự xếp lớp/xếp loại"],
+      translation:"Học sinh ở Singapore tham dự kỳ thi tốt nghiệp tiểu học cấp quốc gia khi nào?",
+      why:"Đoạn văn nói: 'At the end of P6, students sit for a national level Primary School Leaving Exam (PSLE)', nên đáp án đúng là vào cuối lớp P6." }
+  ]
+};
+
+function renderReading(){
+  // glossary table
+  const gBox = document.getElementById('read-glossary-box');
+  let gHtml = `<div class="q-block" style="background:var(--sky-100);">
+    <div class="q-text" style="margin-bottom:8px;"><span>📖 Glossary — Từ vựng cần biết</span></div>
+    <div style="overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:13.5px;">
+    <tr style="text-align:left; color:var(--blue-700); font-weight:800;">
+      <th style="padding:6px 8px;">English</th><th style="padding:6px 8px;">IPA</th><th style="padding:6px 8px;">POS</th><th style="padding:6px 8px;">Nghĩa</th><th style="padding:6px 8px;">Đồng nghĩa</th>
+    </tr>`;
+  readingData.glossary.forEach(g=>{
+    gHtml += `<tr style="border-top:1px solid var(--silver-200);"><td style="padding:6px 8px; font-weight:700;">${g.en}</td><td style="padding:6px 8px; color:var(--slate-400);">${g.ipa}</td><td style="padding:6px 8px;">${g.pos}</td><td style="padding:6px 8px;">${g.vi}</td><td style="padding:6px 8px; font-style:italic;">${g.syn}</td></tr>`;
+  });
+  gHtml += `</table></div></div>`;
+  gBox.innerHTML = gHtml;
+
+  // passage + translation toggle
+  const pBox = document.getElementById('read-passage-box');
+  let pHtml = `<div class="q-block" id="read-passage-en">`;
+  readingData.passageEn.forEach(p=> pHtml += `<p style="margin:0 0 10px; line-height:1.7; font-weight:600; color:var(--navy-900);">${p}</p>`);
+  pHtml += `</div>
+    <button class="btn secondary" style="margin-bottom:14px;" onclick="toggleTranslation()">🇻🇳 Bản dịch đầy đủ</button>
+    <div class="q-block" id="read-passage-vi" style="display:none; background:var(--sky-100);"></div>`;
+  pBox.innerHTML = pHtml;
+}
+function toggleTranslation(){
+  const box = document.getElementById('read-passage-vi');
+  if(box.style.display === 'none'){
+    let html = '';
+    readingData.passageVi.forEach(p=> html += `<p style="margin:0 0 10px; line-height:1.7; font-weight:600; color:var(--navy-900);">${p}</p>`);
+    box.innerHTML = html;
+    box.style.display = 'block';
+  } else {
+    box.style.display = 'none';
+  }
+}
+function renderReadingQuestions(){
+  const box = document.getElementById('read-questions');
+  readingData.questions.forEach((item,idx)=>{
+    const shuffled = shuffleWithAnswer(item.opts, item.correct);
+    const letters = ['A','B','C','D'];
+    const block = document.createElement('div');
+    block.className = 'q-block';
+    block.id = 'read-block-'+idx;
+    let optsHtml = '<div class="mcq-list" id="read-list-'+idx+'">';
+    shuffled.forEach((o,i)=>{
+      optsHtml += `<button class="mcq-opt" data-correct="${o.isCorrect}" data-letter="${letters[i]}" data-text="${o.text.replace(/"/g,'&quot;')}" onclick="checkReading(${idx}, this)"><span class="letter">${letters[i]}</span><span>${o.text}</span></button>`;
+    });
+    optsHtml += '</div>';
+    block.innerHTML = `
+      <div class="q-text"><span class="q-num">${idx+1}</span><span>Question ${idx+1}: ${item.q}</span></div>
+      ${optsHtml}
+      <div class="feedback" id="read-fb-${idx}"></div>
+      <div class="explanation" id="read-ex-${idx}"></div>
+    `;
+    box.appendChild(block);
+  });
+}
+function checkReading(idx, el){
+  if(window.answered.read[idx]) return;
+  window.answered.read[idx] = true;
+  const item = readingData.questions[idx];
+  const list = document.getElementById('read-list-'+idx).children;
+  const block = document.getElementById('read-block-'+idx);
+  const fb = document.getElementById('read-fb-'+idx);
+  const ex = document.getElementById('read-ex-'+idx);
+  for(let b of list){ b.disabled = true; b.classList.add('locked'); }
+  const isCorrect = el.dataset.correct === 'true';
+  let correctLetter = '';
+  let analysisLines = '';
+  for(let b of list){
+    const L = b.dataset.letter;
+    analysisLines += `<br>${L}. ${b.dataset.text}`;
+    if(b.dataset.correct==='true'){ correctLetter = L; }
+  }
+  fb.classList.add('show');
+  ex.classList.add('show');
+  ex.innerHTML = `<b>PHẦN GIẢI THÍCH CHI TIẾT:</b><br>
+    <b>1. Phân tích 4 đáp án:</b>${analysisLines}<br>
+    <b>2. Dịch nghĩa câu hỏi:</b> ${item.translation}<br>
+    <b>3. Tại sao chọn ${correctLetter}?</b> ${item.why}`;
+  if(isCorrect){
+    el.classList.add('correct-pick');
+    block.classList.add('answered-correct');
+    fb.classList.add('ok'); fb.innerHTML = '✅ Chính xác!';
+    playDing(); fireConfetti();
+    window.score.read++;
+  } else {
+    el.classList.add('wrong-pick');
+    for(let b of list){ if(b.dataset.correct==='true') b.classList.add('reveal-correct'); }
+    block.classList.add('answered-wrong');
+    fb.classList.add('bad'); fb.innerHTML = '❌ Sai rồi. Đáp án đúng là: <b>'+correctLetter+'</b>';
+    block.classList.remove('shake'); void block.offsetWidth; block.classList.add('shake');
+    playBuzz();
+  }
+}
+
+/* ============================================================
+   SECTION VI — Vocabulary fill-in-the-blank (click blank -> popup)
+   ============================================================ */
+const vocabData = {
+  words: ["classroom","learning","know","again","enjoyable","subject"],
+  before: "A lesson in school is a planned period of time for ",
+  segments: [
+    { text:" . It involves one or more students being taught by a teacher. A lesson may be either one section of a textbook or a short period of time during which learners are taught about a ", blankId:2 },
+    { text:" or taught how to perform an activity. Lessons are generally taught in a ", blankId:3 },
+    { text:" but may instead take place in a situated learning environment.\n\nAlso, a lesson means a learner learning something he did not ", blankId:4 },
+    { text:" before. Such a lesson can be either planned or accidental, ", blankId:5 },
+    { text:' or painful. The slang phrase "to teach someone a lesson", means to punish or scold a person for a mistake they have made to make sure that he does not make the same mistake ', blankId:6 },
+    { text:".", blankId:null }
+  ],
+  blanks: [
+    { id:1, answer:"learning", expl:"Câu nói về mục đích của một 'lesson' (tiết học) — đó là khoảng thời gian được lên kế hoạch cho việc <b>học tập</b> (learning)." },
+    { id:2, answer:"subject", expl:"Học sinh được dạy về một <b>môn học</b> (subject) hoặc cách thực hiện một hoạt động." },
+    { id:3, answer:"classroom", expl:"Tiết học thường được dạy trong <b>lớp học</b> (classroom), dù đôi khi diễn ra ở môi trường học tập khác." },
+    { id:4, answer:"know", expl:"Nghĩa là học điều mà học sinh trước đó chưa <b>biết</b> (know)." },
+    { id:5, answer:"enjoyable", expl:"Tiết học có thể lên kế hoạch trước hoặc bất ngờ, có thể <b>thú vị</b> (enjoyable) hoặc đau đớn (painful) — đây là hai tính từ đối lập." },
+    { id:6, answer:"again", expl:"Cụm 'to teach someone a lesson' nghĩa là trừng phạt để người đó không mắc phải lỗi tương tự thêm một lần nào <b>nữa</b> (again)." }
+  ]
+};
+function renderSection6(){
+  const bankBox = document.getElementById('s6-wordbank');
+  bankBox.innerHTML = `<div class="q-block" style="background:var(--sky-100); text-align:center;">
+    <div class="q-text" style="justify-content:center; margin-bottom:8px;"><span>📦 Word box</span></div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+      ${vocabData.words.map(w=>`<span class="pill" style="flex:none; cursor:default; background:#fff;">${w}</span>`).join('')}
+    </div></div>`;
+
+  const box = document.getElementById('s6-container');
+  const block = document.createElement('div');
+  block.className = 'q-block';
+  block.id = 's6-block';
+  let html = `<div class="sentence-display" id="s6-sentence" style="white-space:pre-line;">${vocabData.before}<button class="mcq-opt" style="display:inline-flex; padding:4px 10px; margin:0 2px;" id="s6-blank-1" onclick="openBlankPopup(1, this)">(1) ____</button>`;
+  vocabData.segments.forEach(seg=>{
+    html += seg.text;
+    if(seg.blankId) html += `<button class="mcq-opt" style="display:inline-flex; padding:4px 10px; margin:0 2px;" id="s6-blank-${seg.blankId}" onclick="openBlankPopup(${seg.blankId}, this)">(${seg.blankId}) ____</button>`;
+  });
+  html += `</div>
+    <div id="s6-popup-anchor" style="position:relative;"></div>
+    <div class="feedback" id="s6-fb"></div>
+    <div class="explanation" id="s6-ex"></div>`;
+  block.innerHTML = html;
+  box.appendChild(block);
+}
+function openBlankPopup(blankId, btn){
+  // remove any existing popup
+  const oldPopup = document.getElementById('active-blank-popup');
+  if(oldPopup) oldPopup.remove();
+  if(window.answered.s6[blankId]) return;
+  const popup = document.createElement('div');
+  popup.id = 'active-blank-popup';
+  popup.style.cssText = 'position:absolute; z-index:20; background:#fff; border-radius:14px; box-shadow:0 12px 30px rgba(40,70,120,0.25); padding:10px; display:flex; flex-wrap:wrap; gap:6px; max-width:260px;';
+  const rect = btn.getBoundingClientRect();
+  const parentRect = document.getElementById('s6-block').getBoundingClientRect();
+  popup.style.top = (rect.bottom - parentRect.top + document.getElementById('s6-block').scrollTop + 6) + 'px';
+  popup.style.left = Math.max(0, rect.left - parentRect.left) + 'px';
+  vocabData.words.forEach(w=>{
+    const wbtn = document.createElement('button');
+    wbtn.className = 'pill'; wbtn.style.flex = 'none'; wbtn.style.padding = '8px 12px'; wbtn.style.fontSize='13px';
+    wbtn.textContent = w;
+    wbtn.onclick = ()=> selectBlankWord(blankId, w);
+    popup.appendChild(wbtn);
+  });
+  document.getElementById('s6-block').style.position = 'relative';
+  document.getElementById('s6-block').appendChild(popup);
+}
+function selectBlankWord(blankId, word){
+  document.getElementById('active-blank-popup')?.remove();
+  if(window.answered.s6[blankId]) return;
+  window.answered.s6[blankId] = true;
+  const item = vocabData.blanks.find(b=>b.id===blankId);
+  const btn = document.getElementById('s6-blank-'+blankId);
+  btn.textContent = `(${blankId}) ${word}`;
+  btn.disabled = true;
+  const isCorrect = word === item.answer;
+  const fb = document.getElementById('s6-fb');
+  const ex = document.getElementById('s6-ex');
+  fb.classList.add('show'); ex.classList.add('show');
+  if(isCorrect){
+    btn.classList.add('correct-pick');
+    playDing(); fireConfetti();
+    window.score.s6++;
+    fb.className = 'feedback show ok'; fb.innerHTML = `✅ Ô (${blankId}) đúng rồi!`;
+  } else {
+    btn.classList.add('wrong-pick');
+    document.getElementById('s6-block').classList.remove('shake'); void document.getElementById('s6-block').offsetWidth; document.getElementById('s6-block').classList.add('shake');
+    playBuzz();
+    fb.className = 'feedback show bad'; fb.innerHTML = `❌ Ô (${blankId}) sai — đáp án đúng là <b>${item.answer}</b>`;
+  }
+  ex.innerHTML += `<div><b>Giải thích ô (${blankId}):</b> ${item.expl}</div>`;
+}
+
+/* ============================================================
+   SECTION F.I — Rearrange the words (free text)
+   ============================================================ */
+const f1Data = [
+  { words:"is/ school/ an/ place/ My/ interesting", answer:"my school is an interesting place",
+    expl:"Cấu trúc câu: <b>Chủ ngữ (My school) + to be (is) + mạo từ (an) + tính từ (interesting) + danh từ (place)</b>. Dịch: \"Trường của tôi là một nơi thú vị.\"" },
+  { words:"Peter/ like/ computer science?/ Does", answer:"does peter like computer science",
+    expl:"Câu hỏi Yes/No với động từ thường ở thì hiện tại đơn: <b>Does + chủ ngữ (Peter) + động từ nguyên mẫu (like) + tân ngữ?</b>. Dịch: \"Peter có thích khoa học máy tính không?\"" },
+  { words:"often/ Ms. Thy/ a/ pink dress/ wear/ doesn't", answer:"ms thy doesnt often wear a pink dress",
+    expl:"Cấu trúc phủ định với trạng từ tần suất: <b>Chủ ngữ (Ms. Thy) + doesn't + often + động từ (wear) + tân ngữ (a pink dress)</b>. Dịch: \"Cô Thy không thường mặc váy hồng.\"" },
+  { words:"do/ How/ you/ go/ school/ every day?/ to", answer:"how do you go to school every day",
+    expl:"Câu hỏi với từ để hỏi: <b>How + do + chủ ngữ (you) + động từ (go) + to school + every day?</b>. Dịch: \"Bạn đến trường bằng cách nào mỗi ngày?\"" },
+  { words:"good at/ I'm/ not/ usually/ playing sports", answer:"im not usually good at playing sports",
+    expl:"Cấu trúc phủ định với to be và trạng từ tần suất: <b>I'm + not + usually + good at + V-ing</b>. Dịch: \"Tôi thường không giỏi chơi thể thao.\"" },
+  { words:"you/ Do/ play/ with/ often/ football/ your friends?", answer:"do you often play football with your friends",
+    expl:"Câu hỏi Yes/No với trạng từ tần suất đứng trước động từ thường: <b>Do + you + often + play + football + with your friends?</b>. Dịch: \"Bạn có thường chơi bóng đá với bạn bè không?\"" },
+  { words:"every morning/I/ walk/ school/ my sister/ to/ with", answer:"i walk to school with my sister every morning",
+    expl:"Cấu trúc: <b>Chủ ngữ (I) + động từ (walk) + to school + with my sister + trạng ngữ thời gian (every morning)</b>. Dịch: \"Tôi đi bộ đến trường cùng em gái tôi mỗi sáng.\"" },
+  { words:"friends/ they/ nice/I/ me/ and/ are/ have/ a lot of/ to", answer:"i have a lot of friends and they are nice to me",
+    expl:"Câu ghép với 'and': <b>I have a lot of friends</b> + <b>and</b> + <b>they are nice to me</b>. Dịch: \"Tôi có rất nhiều bạn và họ đều tốt bụng với tôi.\"" }
+];
+function renderF1(){
+  const box = document.getElementById('f1-container');
+  f1Data.forEach((item,idx)=>{
+    const block = document.createElement('div');
+    block.className = 'q-block';
+    block.id = 'f1-block-'+idx;
+    block.innerHTML = `
+      <div class="q-text"><span class="q-num">${idx+1}</span><span>${item.words}</span></div>
+      <div class="essay-inputs">
+        <div class="essay-row">
+          <input type="text" id="f1-input-${idx}" placeholder="Type the full sentence...">
+        </div>
+      </div>
+      <button class="btn secondary essay-check-btn" onclick="checkF1(${idx})">✓ Kiểm tra</button>
+      <div class="feedback" id="f1-fb-${idx}"></div>
+      <div class="explanation" id="f1-ex-${idx}"><b>PHẦN GIẢI THÍCH CHI TIẾT:</b><br>${item.expl}</div>
+    `;
+    box.appendChild(block);
+  });
+}
+function checkF1(idx){
+  if(window.answered.f1[idx]) return;
+  window.answered.f1[idx] = true;
+  const item = f1Data[idx];
+  const val = normalize(document.getElementById('f1-input-'+idx).value);
+  const block = document.getElementById('f1-block-'+idx);
+  const fb = document.getElementById('f1-fb-'+idx);
+  document.getElementById('f1-ex-'+idx).classList.add('show');
+  fb.classList.add('show');
+  if(val === item.answer){
+    block.classList.add('answered-correct');
+    fb.classList.add('ok'); fb.innerHTML = '✅ Chính xác!';
+    playDing(); fireConfetti();
+    window.score.f1++;
+  } else {
+    block.classList.add('answered-wrong');
+    fb.classList.add('bad'); fb.innerHTML = '❌ Chưa đúng. Đáp án gợi ý: <b>'+capFirst(item.answer)+'.</b>';
+    block.classList.remove('shake'); void block.offsetWidth; block.classList.add('shake');
+    playBuzz();
+  }
+}
+
+/* ============================================================
+   SECTION F.II — Rewrite with the word in brackets (free text)
+   ============================================================ */
+const f2Data = [
+  { s:"Do Phong, Duy and Vy walk to school? (usually)", answer:"do phong duy and vy usually walk to school",
+    expl:"Trạng từ tần suất <b>usually</b> đứng trước động từ thường (walk) trong câu hỏi có trợ động từ do: <i>Do ... usually walk...?</i>" },
+  { s:"Kelvin reviews the lesson in the morning. (rarely)", answer:"kelvin rarely reviews the lesson in the morning",
+    expl:"<b>rarely</b> đứng trước động từ thường <i>reviews</i>." },
+  { s:"Are Gwen and Anna busy on Fridays? (normally)", answer:"are gwen and anna normally busy on fridays",
+    expl:"Với động từ to be trong câu hỏi, trạng từ tần suất đứng ngay sau chủ ngữ, trước tính từ: <i>Are Gwen and Anna normally busy...?</i>" },
+  { s:"The streets are crowded at this time of the day. (always)", answer:"the streets are always crowded at this time of the day",
+    expl:"Với to be (are), trạng từ tần suất đứng ngay sau: <i>are always crowded</i>." },
+  { s:"The children have beefsteak for lunch. (seldom)", answer:"the children seldom have beefsteak for lunch",
+    expl:"<b>seldom</b> đứng trước động từ thường <i>have</i>." },
+  { s:"They don't do exercise at the weekends. (often)", answer:"they dont often do exercise at the weekends",
+    expl:"Trong câu phủ định, trạng từ tần suất đứng sau trợ động từ phủ định, trước động từ chính: <i>don't often do</i>." },
+  { s:"I forget to turn off the lights before leaving the room. (sometimes)", answer:"i sometimes forget to turn off the lights before leaving the room",
+    expl:"<b>sometimes</b> đứng trước động từ thường <i>forget</i>." },
+  { s:"The canteen doesn't run out of drinking water. (frequently)", answer:"the canteen doesnt frequently run out of drinking water",
+    expl:"Trong câu phủ định với doesn't, trạng từ tần suất đứng ngay sau doesn't, trước động từ chính: <i>doesn't frequently run out</i>." }
+];
+function renderF2(){
+  const box = document.getElementById('f2-container');
+  f2Data.forEach((item,idx)=>{
+    const block = document.createElement('div');
+    block.className = 'q-block';
+    block.id = 'f2-block-'+idx;
+    block.innerHTML = `
+      <div class="q-text"><span class="q-num">${idx+1}</span><span>${item.s}</span></div>
+      <div class="essay-inputs">
+        <div class="essay-row">
+          <input type="text" id="f2-input-${idx}" placeholder="Type the rewritten sentence...">
+        </div>
+      </div>
+      <button class="btn secondary essay-check-btn" onclick="checkF2(${idx})">✓ Kiểm tra</button>
+      <div class="feedback" id="f2-fb-${idx}"></div>
+      <div class="explanation" id="f2-ex-${idx}"><b>PHẦN GIẢI THÍCH CHI TIẾT:</b><br>${item.expl}</div>
+    `;
+    box.appendChild(block);
+  });
+}
+function checkF2(idx){
+  if(window.answered.f2[idx]) return;
+  window.answered.f2[idx] = true;
+  const item = f2Data[idx];
+  const val = normalize(document.getElementById('f2-input-'+idx).value);
+  const block = document.getElementById('f2-block-'+idx);
+  const fb = document.getElementById('f2-fb-'+idx);
+  document.getElementById('f2-ex-'+idx).classList.add('show');
+  fb.classList.add('show');
+  if(val === item.answer){
+    block.classList.add('answered-correct');
+    fb.classList.add('ok'); fb.innerHTML = '✅ Chính xác!';
+    playDing(); fireConfetti();
+    window.score.f2++;
+  } else {
+    block.classList.add('answered-wrong');
+    fb.classList.add('bad'); fb.innerHTML = '❌ Chưa đúng. Đáp án gợi ý: <b>'+capFirst(item.answer)+'.</b>';
+    block.classList.remove('shake'); void block.offsetWidth; block.classList.add('shake');
+    playBuzz();
+  }
+}
+
+/* ============================================================
+   SUBMIT / RESULT MODAL
+   ============================================================ */
+const praises = [
+  "Xuất sắc! Bạn học rất chăm chỉ! 🌟",
+  "Tuyệt vời! Ngữ pháp của bạn thật vững! 🎉",
+  "Làm tốt lắm! Cứ tiếp tục phát huy nhé! 💪",
+  "Cừ khôi! Bạn sắp trở thành cao thủ tiếng Anh rồi! 🚀",
+  "Giỏi quá! Ms Tuyet Mai rất tự hào về bạn! 🏆",
+  "Cố lên nào! Luyện tập thêm chút nữa là hoàn hảo! 📚",
+  "Không tệ chút nào! Hãy xem lại phần giải thích để tiến bộ hơn nhé! ✏️"
+];
+function submitAll(){
+  const total = readingData.questions.length + s2Data.length + s3Data.length + s4Data.length + s5Data.length + vocabData.blanks.length + f1Data.length + f2Data.length;
+  const got = window.score.read + window.score.s2 + window.score.s3 + window.score.s4 + window.score.s5 + window.score.s6 + window.score.f1 + window.score.f2;
+  document.getElementById('finalScore').textContent = got+'/'+total;
+  let praise;
+  const pct = got/total;
+  if(pct >= 0.85) praise = praises[Math.floor(Math.random()*3)];
+  else if(pct >= 0.5) praise = praises[2+Math.floor(Math.random()*3)];
+  else praise = praises[6];
+  document.getElementById('praiseText').textContent = praise;
+  document.getElementById('resultModal').classList.add('show');
+  if(pct >= 0.6){ fireConfetti(); playDing(); }
+}
+function closeModal(){
+  document.getElementById('resultModal').classList.remove('show');
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderReading();
+renderReadingQuestions();
+renderSection2();
+renderSection3();
+renderSection4();
+renderSection5();
+renderSection6();
+renderF1();
+renderF2();
+window.addEventListener('resize', ()=>{
+  const c = document.getElementById('confettiCanvas');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+});
+document.getElementById('studentPass').addEventListener('keydown', e=>{ if(e.key==='Enter') tryLogin(); });
+</script>
+</body>
+</html>
